@@ -165,6 +165,28 @@ body>main>ul>li {
     font-size: 1.05rem;
 }
 
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+th {
+    background: #f3f6f2;
+    color: var(--color-brand-dark);
+    font-weight: 700;
+}
+
 body>main>main>ul>li {
     display: flex;
     align-items: center;

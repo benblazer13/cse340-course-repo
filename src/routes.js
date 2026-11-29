@@ -36,6 +36,7 @@ import {
     requireLogin,
     requireRole,
     showDashboard,
+    showUsers,
     processLoginForm,
     processLogout,
     showUserRegistrationForm,
@@ -77,6 +78,7 @@ router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
+router.get('/users', requireRole('admin'), showUsers);
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
