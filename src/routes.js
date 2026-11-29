@@ -33,6 +33,8 @@ import {
 import { testErrorPage } from './controllers/errors.js';
 import {
     showLoginForm,
+    requireLogin,
+    showDashboard,
     processLoginForm,
     processLogout,
     showUserRegistrationForm,
@@ -73,6 +75,7 @@ router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
+router.get('/dashboard', requireLogin, showDashboard);
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
 
