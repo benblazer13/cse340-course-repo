@@ -35,17 +35,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- ========================================
--- Testing admin account
--- Password: cse340!
--- ========================================
-INSERT INTO users (name, email, password_hash, role_id)
-VALUES (
-    'Administrator',
-    'admin@example.com',
-    '$2b$10$/XMJ.XmpFqwFketVlta8heDStX0qm/lCzkeE3QgU9cP1xcf8A9/zG',
-    (SELECT role_id FROM roles WHERE role_name = 'admin')
-);
+
 
 -- ========================================
 -- Organization Table
