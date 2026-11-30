@@ -1,4 +1,5 @@
 DROP TABLE IF EXISTS project_category;
+DROP TABLE IF EXISTS project_volunteer;
 DROP TABLE IF EXISTS service_project;
 DROP TABLE IF EXISTS organization;
 DROP TABLE IF EXISTS category;
@@ -68,6 +69,17 @@ CREATE TABLE service_project (
     description     TEXT         NOT NULL,
     location        VARCHAR(255) NOT NULL,
     project_date    DATE         NOT NULL
+);
+
+-- ========================================
+-- Project Volunteer Junction Table
+-- ========================================
+CREATE TABLE project_volunteer (
+    project_id INTEGER NOT NULL
+               REFERENCES service_project(project_id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL
+               REFERENCES users(user_id) ON DELETE CASCADE,
+    PRIMARY KEY (project_id, user_id)
 );
 
 -- ========================================

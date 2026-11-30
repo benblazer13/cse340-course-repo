@@ -1,4 +1,12 @@
-import { getProjectDetails, getUpcomingProjects, createProject, updateProject } from '../models/projects.js';
+import {
+    getProjectDetails,
+    getUpcomingProjects,
+    isUserVolunteering,
+    addProjectVolunteer,
+    removeProjectVolunteer,
+    createProject,
+    updateProject
+} from '../models/projects.js';
 import { getCategoriesByProjectId } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 import { body, validationResult } from 'express-validator';
@@ -50,7 +58,32 @@ const showProjectDetailsPage = async (req, res) => {
     }
 
     const categories = await getCategoriesByProjectId(req.params.id);
-    res.render('project', { title: project.title, project, categories });
+    const isVolunteering = req.session.user
+        ? await isUserVolunteering(req.session.user.user_id, project.project_id)
+        : false;
+    res.render('project', { title: project.title, project, categories, isVolunteering });
+};
+
+const processAddProjectVolunteer = async (req, res) => {
+    const project = await getProjectDetails(req.params.id);
+    if (!project) {
+        return res.status(404).render('errors/404', { title: 'Page Not Found' });
+    }
+
+    await addProjectVolunteer(req.session.user.user_id, project.project_id);
+    req.flash('success', 'You are volunteering for this project.');
+    res.redirect(`/project/${project.project_id}`);
+};
+
+const processRemoveProjectVolunteer = async (req, res) => {
+    const project = await getProjectDetails(req.params.id);
+    if (!project) {
+        return res.status(404).render('errors/404', { title: 'Page Not Found' });
+    }
+
+    await removeProjectVolunteer(req.session.user.user_id, project.project_id);
+    req.flash('success', 'You are no longer volunteering for this project.');
+    res.redirect(`/project/${project.project_id}`);
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -124,6 +157,8 @@ const processEditProjectForm = async (req, res) => {
 export {
     showProjectsPage,
     showProjectDetailsPage,
+    processAddProjectVolunteer,
+    processRemoveProjectVolunteer,
     showNewProjectForm,
     showEditProjectForm,
     processNewProjectForm,

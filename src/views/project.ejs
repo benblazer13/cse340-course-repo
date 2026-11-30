@@ -6,6 +6,18 @@
     <p>Date: <%= new Date(project.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></p>
     <p>Location: <%= project.location %></p>
     <p>Organization: <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></p>
+    <% if (user) { %>
+        <% if (isVolunteering) { %>
+            <p>You are volunteering for this project.</p>
+            <form method="post" action="/project/<%= project.project_id %>/volunteer/remove">
+                <button class="action-link" type="submit">Remove me as a volunteer</button>
+            </form>
+        <% } else { %>
+            <form method="post" action="/project/<%= project.project_id %>/volunteer">
+                <button class="action-link" type="submit">Volunteer for this project</button>
+            </form>
+        <% } %>
+    <% } %>
     <% if (user && user.role_name === 'admin') { %>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Service Project</a></p>
         <p><a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>

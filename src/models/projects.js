@@ -70,6 +70,48 @@ const getProjectDetails = async (id) => {
     return result.rows[0];
 };
 
+const isUserVolunteering = async (userId, projectId) => {
+    const query = `
+        SELECT 1
+        FROM project_volunteer
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+    const result = await db.query(query, [userId, projectId]);
+    return result.rows.length > 0;
+};
+
+const addProjectVolunteer = async (userId, projectId) => {
+    const query = `
+        INSERT INTO project_volunteer (user_id, project_id)
+        VALUES ($1, $2)
+        ON CONFLICT (project_id, user_id) DO NOTHING;
+    `;
+    await db.query(query, [userId, projectId]);
+};
+
+const removeProjectVolunteer = async (userId, projectId) => {
+    const query = `
+        DELETE FROM project_volunteer
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+    await db.query(query, [userId, projectId]);
+};
+
+const getProjectsByVolunteerUserId = async (userId) => {
+    const query = `
+        SELECT p.project_id, p.title, p.description,
+               TO_CHAR(p.project_date, 'YYYY-MM-DD') AS date,
+               p.location, o.name AS organization_name
+        FROM project_volunteer pv
+        JOIN service_project p ON pv.project_id = p.project_id
+        JOIN organization o ON p.organization_id = o.organization_id
+        WHERE pv.user_id = $1
+        ORDER BY p.project_date, p.title;
+    `;
+    const result = await db.query(query, [userId]);
+    return result.rows;
+};
+
 const createProject = async (title, description, location, date, organizationId) => {
     const query = `
         INSERT INTO service_project (title, description, location, project_date, organization_id)
@@ -116,6 +158,10 @@ export {
     getProjectsByOrganizationId,
     getUpcomingProjects,
     getProjectDetails,
+    isUserVolunteering,
+    addProjectVolunteer,
+    removeProjectVolunteer,
+    getProjectsByVolunteerUserId,
     createProject,
     updateProject
 };

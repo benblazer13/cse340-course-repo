@@ -242,6 +242,38 @@ body>main>main>ul strong {
     outline-color: #0c4030;
 }
 
+.action-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-brand);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.action-link:hover {
+    color: var(--color-brand-dark);
+}
+
+.action-link:focus-visible {
+    outline: 3px solid #f5c66b;
+    outline-offset: 3px;
+}
+
+.volunteer-projects>li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.volunteer-projects p {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+}
+
 .main-logo {
     display: block;
     width: min(100%, 560px);

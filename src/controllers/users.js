@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getProjectsByVolunteerUserId, removeProjectVolunteer } from '../models/projects.js';
 
 const showLoginForm = (req, res) => {
     res.render('login', { title: 'Login' });
@@ -28,13 +29,22 @@ const requireRole = (role) => (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
+    const volunteerProjects = await getProjectsByVolunteerUserId(user.user_id);
     res.render('dashboard', {
         title: 'Dashboard',
         name: user.name,
-        email: user.email
+        email: user.email,
+        volunteerProjects
     });
+};
+
+const processDashboardVolunteerRemoval = async (req, res) => {
+    const { user_id } = req.session.user;
+    await removeProjectVolunteer(user_id, req.params.id);
+    req.flash('success', 'You are no longer volunteering for this project.');
+    res.redirect('/dashboard');
 };
 
 const showUsers = async (req, res) => {
@@ -119,6 +129,7 @@ export {
     requireLogin,
     requireRole,
     showDashboard,
+    processDashboardVolunteerRemoval,
     showUsers,
     processLoginForm,
     processLogout,

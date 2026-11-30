@@ -13,6 +13,8 @@ import {
 import {
     showProjectsPage,
     showProjectDetailsPage,
+    processAddProjectVolunteer,
+    processRemoveProjectVolunteer,
     showNewProjectForm,
     processNewProjectForm,
     showEditProjectForm,
@@ -36,6 +38,7 @@ import {
     requireLogin,
     requireRole,
     showDashboard,
+    processDashboardVolunteerRemoval,
     showUsers,
     processLoginForm,
     processLogout,
@@ -62,6 +65,8 @@ router.get('/projects', showProjectsPage);
 router.get('/new-project', requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/project/:id', showProjectDetailsPage);
+router.post('/project/:id/volunteer', requireLogin, processAddProjectVolunteer);
+router.post('/project/:id/volunteer/remove', requireLogin, processRemoveProjectVolunteer);
 router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
 router.get('/categories', showCategoriesPage);
@@ -78,6 +83,7 @@ router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
 router.get('/dashboard', requireLogin, showDashboard);
+router.post('/dashboard/volunteer/:id/remove', requireLogin, processDashboardVolunteerRemoval);
 router.get('/users', requireRole('admin'), showUsers);
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);
